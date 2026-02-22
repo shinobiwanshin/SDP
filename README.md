@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SDP — Astrology Reports & E‑commerce (Next.js)
 
-## Getting Started
+A Next.js storefront and astrology reports platform.
 
-First, run the development server:
+Quick overview:
+- Product listings, cart, checkout and orders
+- Astrology reports and rashi pages
+- Admin-style DB migration & seed helpers in `frontend/db/`
+
+## Tech stack
+- Frontend: Next.js (App Router), TypeScript, Tailwind CSS
+- ORM / migrations: Drizzle (see `drizzle.config.ts`)
+- Database / Auth: Supabase (environment configured via `env.example`)
+
+## Quick start
+1. Clone the repo:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/shinobiwanshin/SDP.git
+cd SDP/frontend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copy environment example and fill values:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp env.example .env.local
+# Edit .env.local with your Supabase and other secrets
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Install dependencies and run dev server:
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open http://localhost:3000 to view the app.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Notes: if you use `pnpm` or `yarn`, substitute the package manager commands accordingly.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Database, migrations and seeds
+- Migration and seeding helpers live in `frontend/db/`.
+- You can run the TypeScript migration/seed scripts with `npx ts-node` (or via any project script if provided):
 
-## Deploy on Vercel
+```bash
+# from frontend/
+npx ts-node ./db/migrate.ts
+npx ts-node ./db/seed.ts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If your environment or workflow uses compiled JS, build first and run the compiled scripts instead.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Build & production
+
+```bash
+npm run build
+npm run start
+```
+
+For container or cloud deploys, build the app and use the appropriate platform docs (Vercel, Docker, etc.).
+
+## Important files & folders
+- `frontend/` — Next.js app code
+- `frontend/app/` — App router pages and API routes
+- `frontend/components/` — UI components
+- `frontend/db/` — migration/seed helpers and scripts
+- `drizzle/` — SQL migrations and snapshots
+- `env.example` — example environment variables
+
+## Contributing
+- Open issues and PRs against the `main` branch.
+- For database changes, add migrations under `drizzle/` and update `frontend/db/` scripts as needed.
+
+## Troubleshooting
+- If you see TypeScript runtime script issues when running DB scripts, install `ts-node` locally or run compiled JS.
+- Check `.env.local` for missing keys (Supabase URL/Key, etc.).
+
+## License
+This project follows the repository LICENSE file.
+
+---
+
+If you want, I can also:
+- Add badges (build, license, dependencies)
+- Add a short developer setup checklist with exact `package.json` scripts
+- Create a `CONTRIBUTING.md` with PR guidelines
