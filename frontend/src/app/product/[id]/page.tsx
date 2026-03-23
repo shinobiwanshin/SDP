@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import StarRating from "@/components/StarRating";
+import ProductReviews from "@/components/ProductReviews";
 import Navbar from "@/components/Navbar";
 import { useCartStore } from "@/lib/stores/cart-store";
 import { toast } from "sonner";
@@ -368,6 +369,11 @@ export default function ProductDetail() {
               </Card>
             </div>
           </div>
+        </div>
+
+        {/* Product Reviews */}
+        <div className="mt-24 border-t border-primary/10 pt-16">
+          <ProductReviews productId={product.id} />
         </div>
 
         {/* Related Products */}

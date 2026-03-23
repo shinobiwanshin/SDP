@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, UserButton, useAuth } from "@clerk/nextjs";
 import { useCartStore } from "@/lib/stores/cart-store";
 
 // Define menu structure
@@ -103,10 +103,22 @@ export default function Navbar() {
   const totalItems = useCartStore((state) => state.getTotalItems());
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [activeMobileDropdown, setActiveMobileDropdown] = useState<
-    string | null
-  >(null);
+  const [activeMobileDropdown, setActiveMobileDropdown] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  const { isSignedIn } = useAuth();
+  const [isAdminUser, setIsAdminUser] = useState(false);
+
+  useEffect(() => {
+    if (isSignedIn) {
+      fetch("/api/admin/check")
+        .then((res) => res.json())
+        .then((data) => setIsAdminUser(data.isAdmin))
+        .catch(console.error);
+    } else {
+      setIsAdminUser(false);
+    }
+  }, [isSignedIn]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -211,6 +223,20 @@ export default function Navbar() {
           {/* Right Actions */}
           <div className="flex items-center gap-2 shrink-0">
             <SignedIn>
+              {isAdminUser && (
+                <Link href="/admin" className="hidden sm:block">
+                  <Button
+                    variant="ghost"
+                    className="rounded-full hover:bg-primary/10 hover:text-primary transition-colors font-bold text-sm gap-1.5 text-primary bg-primary/5"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">
+                      admin_panel_settings
+                    </span>
+                    Admin
+                  </Button>
+                </Link>
+              )}
+
               <Link href="/wishlist" className="hidden sm:block">
                 <Button
                   variant="ghost"
@@ -408,6 +434,20 @@ export default function Navbar() {
                   <h4 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                     Account
                   </h4>
+                  
+                  {isAdminUser && (
+                    <Link
+                      href="/admin"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 rounded-xl text-primary bg-primary/10 hover:bg-primary/20 transition-colors mb-2"
+                    >
+                      <span className="material-symbols-outlined">
+                        admin_panel_settings
+                      </span>
+                      <span className="font-bold">Admin Dashboard</span>
+                    </Link>
+                  )}
+
                   <Link
                     href="/wishlist"
                     onClick={() => setMobileMenuOpen(false)}
